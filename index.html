@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handwriting Work From Home</title>
+<meta name="description" content="A website for a handwriting work-from-home program with an employee login, a step-by-step registration process with an applicant registration form, a refundable 499 rupee registration fee, the project work process, FAQs and a WhatsApp contact button. Paper and ink look with ruled notebook lines. Similar to a job or freelancing recruitment landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+nav b{font-family:Kalam,cursive;font-size:22px;margin-inline-end:auto}
+.links{display:flex;gap:4px;overflow-x:auto}
+.links a{color:#dfe4ff;text-decoration:none;padding:10px;white-space:nowrap;font-size:15px}
+@media(max-width:760px){.links{display:none}}
+</style>
+<nav><div class="wrap"><b>Handwriting WFH</b>
+<div class="links"><a href="#process">Registration</a><a href="#fee">Fee</a><a href="#projects">Project process</a><a href="#faq">FAQ</a></div>
+<a class="btn pri" href="dashboard.html" style="min-height:40px">Employee login</a></div></nav>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,54px);font-weight:800}
+.hero p{color:#d3d9f5;font-size:18px;max-width:34em}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ghost{background:transparent;color:#fff;border:2px solid #fff6}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:15px}
+.ticks span::before{content:"✓ ";color:#ffb59c;font-weight:800}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<h1>Handwriting work from home, on your own schedule</h1>
+<p>We give you writing projects. You write the pages neatly by hand at home, submit them, and get paid for every page that passes the check.</p>
+<div class="row"><a class="btn pri" href="#register">Register now</a><a class="btn wa" id="waTop" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+<div class="ticks"><span>₹499 refundable fee</span><span>No charge for mistakes</span><span>No penalties</span></div>
+</div>
+<svg viewBox="0 0 420 360" role="img" aria-label="A notebook page with handwriting and a pen">
+<rect x="40" y="20" width="300" height="320" rx="10" fill="#fbfaf5" transform="rotate(-4 190 180)"/>
+<g transform="rotate(-4 190 180)" stroke="#bfd0f0" stroke-width="2">
+<line x1="40" y1="80" x2="340" y2="80"/><line x1="40" y1="115" x2="340" y2="115"/><line x1="40" y1="150" x2="340" y2="150"/><line x1="40" y1="185" x2="340" y2="185"/><line x1="40" y1="220" x2="340" y2="220"/><line x1="40" y1="255" x2="340" y2="255"/><line x1="40" y1="290" x2="340" y2="290"/>
+<line x1="80" y1="20" x2="80" y2="340" stroke="#f3a08a"/>
+</g>
+<g transform="rotate(-4 190 180)" font-family="Kalam,cursive" font-size="22" fill="#1f3fbf">
+<text x="92" y="74">Page 1 — Assignment</text><text x="92" y="109">Neat and clear writing,</text><text x="92" y="144">every line straight,</text><text x="92" y="179">every word readable...</text><text x="92" y="214">Your work, your time,</text><text x="92" y="249">your earnings.</text>
+</g>
+<g transform="rotate(38 330 250)"><rect x="318" y="120" width="24" height="200" rx="6" fill="#e4572e"/><rect x="318" y="120" width="24" height="34" rx="6" fill="#18224f"/><polygon points="318,320 342,320 330,350" fill="#f1d3a8"/><polygon points="326,340 334,340 330,350" fill="#18224f"/></g>
+</svg>
+</div></header>
+
+<style>
+.steps{display:grid;gap:14px;counter-reset:s;margin-top:28px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font:700 22px Kalam,cursive}
+.step h3{font-size:19px;margin:4px 0}.step p{margin:0;color:var(--soft)}
+.lead{color:var(--soft);max-width:40em;font-size:17px}
+</style>
+<section id="process"><div class="wrap">
+<h2>Registration process</h2>
+<p class="lead">The whole process takes 5 simple steps. If you have a question at any step, ask us on WhatsApp.</p>
+<div class="steps" id="steps"></div>
+<div class="row"><a class="btn pri" href="#register">Fill the registration form</a></div>
+</div></section>
+
+<style>
+.reg{background:var(--tint)}
+.reg form{max-width:860px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero{background:var(--deep);color:#fff}
+</style>
+<section class="reg" id="register"><div class="wrap">
+<h2>Registration form</h2>
+<p class="lead">Fill in your details and press Submit. Our team will contact you on WhatsApp within 24 hours.</p>
+<form id="rf" novalidate>
+<div class="grid">
+<label>Full name<input id="f_name" autocomplete="name" required></label>
+<label>Age<input id="f_age" type="number" inputmode="numeric" min="18" max="80" required></label>
+<label>Mobile number<input id="f_mob" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" required></label>
+<label>Alternate mobile <small>(optional)</small><input id="f_mob2" type="tel" inputmode="numeric" maxlength="10"></label>
+<label>Email ID (Gmail)<input id="f_email" type="email" autocomplete="email" required></label>
+<label>Alternate email ID <small>(optional)</small><input id="f_email2" type="email"></label>
+<label class="full">Address<textarea id="f_addr" autocomplete="street-address" required></textarea></label>
+<label>City<input id="f_city" autocomplete="address-level2" required></label>
+<label>State<select id="f_state" required><option value="">Select state</option></select></label>
+<label>PAN card number<input id="f_pan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase" required></label>
+<label>Aadhaar number <small>(last 4 digits only)</small><input id="f_aad" inputmode="numeric" maxlength="4" placeholder="XXXX" required></label>
+</div>
+<p class="note">For your safety we only ask for the last 4 digits of Aadhaar here. Full Aadhaar is verified with a masked Aadhaar copy at the time of joining.</p>
+<label class="chk"><input type="checkbox" id="f_ok"> I confirm these details are correct and I have read the registration fee and refund terms.</label>
+<button class="btn pri" type="submit">Submit registration</button>
+<p id="rmsg" class="msg" role="status"></p>
+<a class="btn wa" id="waAfter" href="#" target="_blank" rel="noopener" hidden>Also message us on WhatsApp</a>
+</form>
+</div></section>
+
+<style>
+.fee{background:var(--acc);color:#fff}
+.fee .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.price{font:700 clamp(72px,14vw,130px)/1 Kalam,cursive}
+.fee ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.fee li{background:#ffffff1f;border-radius:12px;padding:14px 16px}
+.fee li b{display:block;font-size:17px}
+@media(max-width:820px){.fee .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="fee" id="fee"><div class="wrap">
+<div><h2>Registration fee</h2><div class="price">₹499</div><p style="font-size:18px">A one-time fee that is <b>fully refundable</b>.</p></div>
+<ul>
+<li><b>Refundable</b>The registration fee is returned to you. When and how the refund is paid is given to you in writing at registration.</li>
+<li><b>No charge for mistakes</b>If you make a mistake in your writing, you are never fined or charged. You can correct the page and send it again.</li>
+<li><b>No penalties or hidden charges</b>Apart from ₹499, no other fee is ever asked for.</li>
+<li><b>Payment receipt</b>You get a receipt after paying the fee. Never pay anyone without a receipt.</li>
+</ul>
+</div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.pc h3{font:700 24px Kalam,cursive;color:var(--blue)}.pc p{margin:0;color:var(--soft)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.flow span{background:var(--deep);color:#fff;border-radius:999px;padding:8px 16px;font-size:15px}
+</style>
+<section id="projects"><div class="wrap">
+<h2>Project process</h2>
+<p class="lead">After you log in, you see 3 projects, each with its own payout. Every project works like this:</p>
+<div class="flow" id="flow"></div>
+<div class="proj" id="proj"></div>
+</div></section>
+
+
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details p{margin:10px 0 0;color:var(--soft)}
+</style>
+<section id="faq"><div class="wrap">
+<h2>Frequently asked questions</h2>
+<div id="faqs"></div>
+</div></section>
+
+<style>
+.cta{background:var(--wa);color:#fff;text-align:center}
+.cta .btn{background:#fff;color:#0d6b37;margin-top:14px}
+footer{background:var(--deep);color:#c6cdec;padding:28px 0;font-size:14px}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px #0004}
+</style>
+<section class="cta"><div class="wrap">
+<h2>WhatsApp us now to register</h2>
+<p style="font-size:18px">Number: <b id="waNum"></b></p>
+<a class="btn" id="waMid" href="#" target="_blank" rel="noopener">Send a WhatsApp message</a>
+</div></section>
+
+<footer><div class="wrap">
+<p style="margin:0 0 6px">Handwriting Work From Home · Registration no.: <span id="reg"></span></p>
+<p style="margin:0">We will never ask for your OTP, bank password or UPI PIN.</p>
+</div></footer>
+
+<a class="float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3 2.3 3.5 5.6 4.9c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg></a>
+
+<script type="module">
+import { db } from "./fb.js";
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { WA_NUMBER, REG_NO } from "./config.js";
+{
+const wa = t => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
+const link = wa("Hello, I would like to know more about registering for the handwriting work from home program.");
+["waTop","waMid","waFloat"].forEach(id => document.getElementById(id).href = link);
+document.getElementById("waNum").textContent = "+" + WA_NUMBER;
+document.getElementById("reg").textContent = REG_NO;
+
+const steps = [
+ ["Fill the registration form","Click Register now and submit your details. They reach our team directly."],
+ ["Talk to our team","Our team contacts you on WhatsApp and explains the work, the rate per page and the payment schedule."],
+ ["Pay the ₹499 registration fee","After paying you receive a payment receipt and the refund terms in writing."],
+ ["Get your User ID and password","Once registration is complete you receive your employee User ID and password."],
+ ["Log in and start working","Log in on this website, see your 3 projects with their payouts and start writing."]
+];
+document.getElementById("steps").innerHTML = steps.map(s => `<div class="step"><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join("");
+
+document.getElementById("flow").innerHTML = ["Receive project","Write pages","Send photo/scan","Quality check","Payment"].map((t,i)=>`<span>${i+1}. ${t}</span>`).join("");
+
+const proj = [
+ ["You get a project","After logging in you see the writing material (PDF/text), how many pages to write and the deadline."],
+ ["Write by hand","Write neatly and legibly on A4 or the sheets provided. You use your own pen and paper."],
+ ["Submit","Send a clear photo or scan of every page through your login or on WhatsApp."],
+ ["Quality check","Our team checks the pages. If there is a mistake, the page is only sent back for correction, with no charge."],
+ ["Payment","Payment for checked pages is sent to your bank or UPI at the agreed rate. The rate and payment day are told to you at registration."]
+];
+document.getElementById("proj").innerHTML = proj.map(p => `<div class="pc"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
+
+const faqs = [
+ ["How much is the registration fee?","₹499, one time only. The fee is refundable."],
+ ["What if I make a mistake while writing?","There is no charge or penalty. You can correct the page and send it again."],
+ ["Are there any other fees?","No. There is no fee apart from ₹499. If anyone asks for more money, confirm with us on WhatsApp first."],
+ ["What do I need to do the work?","A pen, paper and a smartphone to take photos of your pages."],
+ ["How do I get paid?","Payment for checked pages is sent by bank transfer or UPI."],
+ ["When do I get my User ID?","You receive your User ID and password after registration and the fee receipt."]
+];
+document.getElementById("faqs").innerHTML = faqs.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+const states = ["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+document.getElementById("f_state").insertAdjacentHTML("beforeend", states.map(s => `<option>${s}</option>`).join(""));
+
+const $ = id => document.getElementById(id);
+const rules = {
+ f_name: v => v.length >= 2,
+ f_age: v => +v >= 18 && +v <= 80,
+ f_mob: v => /^[6-9]\d{9}$/.test(v),
+ f_email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+ f_addr: v => v.length >= 5,
+ f_city: v => v.length >= 2,
+ f_state: v => !!v,
+ f_pan: v => /^[A-Z]{5}\d{4}[A-Z]$/.test(v.toUpperCase()),
+ f_aad: v => /^\d{4}$/.test(v),
+ f_mob2: v => !v || /^[6-9]\d{9}$/.test(v),
+ f_email2: v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+};
+const errs = {f_name:"name",f_age:"age (18 or above)",f_mob:"10-digit mobile number",f_email:"email ID",f_addr:"address",f_city:"city",f_state:"state",f_pan:"PAN number (e.g. ABCDE1234F)",f_aad:"last 4 digits of Aadhaar",f_mob2:"alternate mobile",f_email2:"alternate email"};
+const rm = $("rmsg");
+$("rf").addEventListener("submit", e => {
+ e.preventDefault();
+ const bad = [];
+ for (const id in rules) { const el = $(id), ok = rules[id](el.value.trim()); el.classList.toggle("bad", !ok); if (!ok) bad.push(errs[id]); }
+ if (bad.length) { rm.className = "msg err"; rm.textContent = "Please check: " + bad.join(", ") + "."; return; }
+ if (!$("f_ok").checked) { rm.className = "msg err"; rm.textContent = "Please tick the confirmation box."; return; }
+ const v = id => $(id).value.trim();
+ const btn = $("rf").querySelector("button"); btn.disabled = true;
+ rm.className = "msg"; rm.textContent = "Submitting...";
+ const data = { name: v("f_name"), age: +v("f_age"), mobile: v("f_mob"), altMobile: v("f_mob2"), email: v("f_email").toLowerCase(), altEmail: v("f_email2").toLowerCase(), address: v("f_addr"), city: v("f_city"), state: v("f_state"), pan: v("f_pan").toUpperCase(), aadhaarLast4: v("f_aad"), status: "new", createdAt: serverTimestamp() };
+ addDoc(collection(db, "registrations"), data).then(() => {
+  $("rf").reset();
+  rm.className = "msg good"; rm.textContent = "Thank you, " + data.name + "! Your registration has been received. Our team will contact you on WhatsApp soon.";
+  const w = $("waAfter"); w.href = wa("Hello, I have just submitted the registration form. Name: " + data.name + ", Mobile: " + data.mobile); w.hidden = false;
+ }).catch(err => { console.error(err); rm.className = "msg err"; rm.textContent = "Could not submit right now. Please try again or message us on WhatsApp."; })
+ .finally(() => { btn.disabled = false; });
+});
+
+
+}
+</script>
+</body>
+</html>
