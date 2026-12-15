@@ -8,7 +8,7 @@ export const firebaseConfig = {
   messagingSenderId: "170929527786",
   appId: "1:170929527786:web:6782c598cac17c38ac7093"
 };
-export const WA_NUMBER = "917339910611";          // WhatsApp number with country code, no +
+export const WA_NUMBER = "917673835570";          // WhatsApp number with country code, no +
 export const REG_NO = "Add your Udyam / GST number here";
 export const BRAND = "Handwriting WFH";
 // Employee User IDs are turned into a login email on this domain (no real mailbox needed)
