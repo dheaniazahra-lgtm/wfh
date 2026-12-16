@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin panel · Future Drive</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.loginbox{max-width:440px;margin:48px auto}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.bar2 label{flex:1 1 220px}
+td select,td input{min-height:38px;padding:4px 8px;font-size:14px}
+.pform{display:grid;gap:12px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.count{color:var(--soft);font-size:14px;margin:0 0 8px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Admin panel</b><a class="n" href="index.html">Site</a><button class="btn sm line" id="out" hidden>Log out</button></div></nav>
+
+<main class="wrap">
+<div id="loginView" class="loginbox">
+<h2>Admin login</h2>
+<form id="lf" novalidate>
+<label>Admin email<input id="aemail" type="email" autocomplete="username"></label>
+<label>Password<input id="apw" type="password" autocomplete="current-password"></label>
+<button class="btn pri" type="submit">Login</button>
+<p id="lmsg" class="msg" role="status"></p>
+</form>
+</div>
+
+<div id="appView" hidden style="padding:24px 0 60px">
+<div class="stats" id="stats"></div>
+<div class="tabs" role="tablist">
+<button role="tab" data-tab="regs" aria-selected="true">Registrations</button>
+<button role="tab" data-tab="emps" aria-selected="false">Employees &amp; IDs</button>
+<button role="tab" data-tab="earn" aria-selected="false">Earnings</button>
+<button role="tab" data-tab="projs" aria-selected="false">Projects &amp; notice</button>
+<button role="tab" data-tab="work" aria-selected="false">Work</button>
+</div>
+
+<div data-panel="regs">
+<div class="bar2">
+<label>Search<input id="rq" placeholder="Name, mobile, city, email..."></label>
+<label style="flex:0 1 180px">Status<select id="rs"><option value="">All</option><option>new</option><option>contacted</option><option>registered</option><option>rejected</option></select></label>
+<button class="btn sm line" id="csv">Download CSV</button>
+</div>
+<p class="count" id="rcount"></p>
+<div class="scroll"><table class="stack" id="rtable"><thead><tr><th>Date</th><th>Name</th><th>Age</th><th>Mobile</th><th>Alt mobile</th><th>Email</th><th>Alt email</th><th>Address</th><th>City</th><th>State</th><th>PAN</th><th>Aadhaar (last 4)</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<div data-panel="emps" hidden>
+<form id="ef" novalidate style="margin-bottom:22px">
+<h3>Create employee ID</h3>
+<div class="grid">
+<label>User ID<input id="e_id" autocapitalize="off" placeholder="e.g. HW1023"></label>
+<label>Password <small>(min 6 characters)</small><input id="e_pw" placeholder="Give this to the employee"></label>
+<label>Full name<input id="e_name"></label>
+<label>Mobile<input id="e_mob" inputmode="numeric" maxlength="10"></label>
+<label>Email<input id="e_email" type="email"></label>
+</div>
+<input type="hidden" id="e_reg">
+<button class="btn pri" type="submit">Create ID</button>
+<p id="emsg" class="msg" role="status"></p>
+</form>
+<p class="count" id="ecount"></p>
+<div class="scroll"><table class="stack" id="etable"><thead><tr><th>User ID</th><th>Name</th><th>Mobile</th><th>Pending amount</th><th>Paid</th><th>Total earning</th><th>Access</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<div data-panel="earn" hidden>
+<form id="bf" novalidate>
+<h3>Add earning</h3>
+<p class="note">Add an amount for an employee's work, or a bonus. It shows in their login straight away.</p>
+<div class="grid">
+<label>Employee<select id="b_uid"><option value="">Select employee</option></select></label>
+<label>Type<select id="b_type"><option value="work">Work payment</option><option value="bonus">Bonus</option></select></label>
+<label>Amount (₹)<input id="b_amt" type="number" min="1" inputmode="numeric"></label>
+<label>Status<select id="b_st"><option value="pending">Pending (not paid yet)</option><option value="paid">Paid</option></select></label>
+<label class="full">Details<input id="b_note" maxlength="140" placeholder="e.g. Project 1 – 20 pages typed"></label>
+</div>
+<button class="btn pri" type="submit">Add earning</button>
+<p id="bmsg" class="msg" role="status"></p>
+</form>
+<div class="bar2" style="margin-top:22px"><label style="flex:0 1 280px">Show employee<select id="bfilter"><option value="">All employees</option></select></label></div>
+<p class="count" id="bcount"></p>
+<div class="scroll"><table class="stack" id="btable"><thead><tr><th>Date</th><th>Employee</th><th>Type</th><th>Details</th><th>Amount (₹)</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<div data-panel="projs" hidden>
+<form id="nf" novalidate style="margin-bottom:22px">
+<h3>Notice for all employees</h3>
+<p class="note">Whatever you write here shows at the top of every employee's login. Leave it empty to hide it.</p>
+<textarea id="n_text" maxlength="1000" placeholder="e.g. New project starts Monday. Submit Project 1 by Friday."></textarea>
+<button class="btn pri" type="submit">Save notice</button>
+<p id="nmsg" class="msg" role="status"></p>
+</form>
+<p class="note" style="margin-bottom:14px">These 3 projects are shown to every active employee. Change the name, details, pages and deadline any time. Payment is added separately in the Earnings tab.</p>
+<div id="pempty" class="card" hidden><p>No projects yet.</p><button class="btn pri" id="pseed">Create the 3 projects</button></div>
+<div class="pgrid" id="pgrid"></div>
+</div>
+
+<div data-panel="work" hidden>
+<div class="bar2"><label style="flex:0 1 220px">Status<select id="ws"><option value="">All</option><option>started</option><option>submitted</option><option>approved</option></select></label></div>
+<p class="count" id="wcount"></p>
+<div class="scroll"><table class="stack" id="wtable"><thead><tr><th>Employee</th><th>Project</th><th>Pages</th><th>Status</th><th>Note to employee</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</main>
+
+<script type="module">
+import { auth, db, idToEmail, esc, inr } from "./fb.js";
+import { firebaseConfig, BRAND } from "./config.js";
+document.title = "Admin panel · " + BRAND;
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { collection, collectionGroup, doc, getDoc, onSnapshot, query, orderBy, updateDoc, setDoc, addDoc, deleteDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+{
+const $ = id => document.getElementById(id);
+// A second Firebase app lets the admin create employee logins without being logged out
+const helperAuth = getAuth(initializeApp(firebaseConfig, "helper"));
+let regs = [], users = [], projects = [], works = [], bonuses = [], unsubs = [];
+const fmt = ts => ts?.toDate ? ts.toDate().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+
+$("lf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("lmsg"); m.className = "msg"; m.textContent = "Logging in...";
+  try { await signInWithEmailAndPassword(auth, $("aemail").value.trim(), $("apw").value); }
+  catch { m.className = "msg err"; m.textContent = "Wrong email or password."; }
+});
+$("out").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, user => {
+  unsubs.forEach(u => u()); unsubs = [];
+  $("out").hidden = !user;
+  if (!user) { $("loginView").hidden = false; $("appView").hidden = true; return; }
+  const denied = err => {
+    console.error(err);
+    $("lmsg").className = "msg err"; $("lmsg").textContent = "This account does not have admin access.";
+    signOut(auth);
+  };
+  unsubs.push(onSnapshot(query(collection(db, "registrations"), orderBy("createdAt", "desc")), s => {
+    regs = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    $("loginView").hidden = true; $("appView").hidden = false; drawRegs(); drawStats();
+  }, denied));
+  unsubs.push(onSnapshot(query(collection(db, "users"), orderBy("createdAt", "desc")), s => { users = s.docs.map(d => ({ uid: d.id, ...d.data() })); drawUsers(); drawWork(); drawStats(); drawBonus(); }, console.error));
+  unsubs.push(onSnapshot(query(collection(db, "projects"), orderBy("order")), s => { projects = s.docs.map(d => ({ id: d.id, ...d.data() })); drawProjects(); drawWork(); drawUsers(); drawStats(); }, console.error));
+  unsubs.push(onSnapshot(collectionGroup(db, "credits"), s => { bonuses = s.docs.map(d => ({ ref: d.ref, uid: d.ref.parent.parent.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)); drawBonus(); drawUsers(); drawStats(); }, console.error));
+  unsubs.push(onSnapshot(collectionGroup(db, "work"), s => { works = s.docs.map(d => ({ ref: d.ref, uid: d.ref.parent.parent.id, pid: d.id, ...d.data() })); drawWork(); drawStats(); drawUsers(); }, console.error));
+  loadNotice();
+});
+
+// Tabs
+document.querySelector(".tabs").addEventListener("click", e => {
+  const t = e.target.dataset.tab; if (!t) return;
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+  document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== t);
+});
+const showTab = t => document.querySelector(`[data-tab="${t}"]`).click();
+
+function drawStats() {
+  const owed = bonuses.filter(b => b.status === "pending").reduce((t, b) => t + (+b.amount || 0), 0);
+  const all = bonuses.reduce((t, b) => t + (+b.amount || 0), 0);
+  $("stats").innerHTML = [
+    [regs.length, "Registrations"], [regs.filter(r => r.status === "new").length, "New, not contacted"],
+    [users.filter(u => u.active).length, "Active employees"], [works.filter(w => w.status === "submitted").length, "Work to check"], [inr(owed), "Pending amount"], [inr(all), "Total earning (all)"]
+  ].map((s, i) => `<div class="stat${i >= 4 ? " hi" : ""}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+}
+
+// Registrations
+const regFields = ["name", "age", "mobile", "altMobile", "email", "altEmail", "address", "city", "state", "pan", "aadhaarLast4"];
+function filteredRegs() {
+  const q = $("rq").value.trim().toLowerCase(), st = $("rs").value;
+  return regs.filter(r => (!st || r.status === st) && (!q || regFields.some(f => String(r[f] ?? "").toLowerCase().includes(q))));
+}
+function drawRegs() {
+  const list = filteredRegs();
+  $("rcount").textContent = list.length + " of " + regs.length + " registrations";
+  $("rtable").tBodies[0].innerHTML = list.map(r => `<tr>
+    <td>${esc(fmt(r.createdAt))}</td>${regFields.map(f => `<td>${esc(r[f])}</td>`).join("")}
+    <td><select data-rstatus="${esc(r.id)}" aria-label="Status">${["new", "contacted", "registered", "rejected"].map(s => `<option ${s === r.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    <td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-mkid="${esc(r.id)}">Create ID</button><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/91${esc(r.mobile)}">WhatsApp</a></div></td>
+  </tr>`).join("") || `<tr><td colspan="14">No registrations yet.</td></tr>`;
+}
+$("rq").addEventListener("input", drawRegs); $("rs").addEventListener("change", drawRegs);
+$("rtable").addEventListener("change", e => {
+  const id = e.target.dataset.rstatus; if (id) updateDoc(doc(db, "registrations", id), { status: e.target.value }).catch(console.error);
+});
+$("rtable").addEventListener("click", e => {
+  const r = regs.find(x => x.id === e.target.dataset.mkid); if (!r) return;
+  $("e_name").value = r.name || ""; $("e_mob").value = r.mobile || ""; $("e_email").value = r.email || ""; $("e_reg").value = r.id;
+  $("e_id").value = "HW" + String(1001 + users.length); $("e_pw").value = Math.random().toString(36).slice(2, 10);
+  showTab("emps"); $("e_id").focus();
+});
+$("csv").addEventListener("click", () => {
+  const head = ["date", ...regFields, "status"];
+  const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const rows = filteredRegs().map(r => [fmt(r.createdAt), ...regFields.map(f => r[f]), r.status].map(q).join(","));
+  const blob = new Blob(["﻿" + [head.join(","), ...rows].join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "registrations.csv"; a.click();
+});
+
+// Employees
+$("ef").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("emsg"), id = $("e_id").value.trim(), pw = $("e_pw").value;
+  if (!/^[A-Za-z0-9._-]{3,30}$/.test(id)) { m.className = "msg err"; m.textContent = "User ID: 3-30 letters or numbers, no spaces."; return; }
+  if (pw.length < 6) { m.className = "msg err"; m.textContent = "Password must be at least 6 characters."; return; }
+  if (users.some(u => u.userId.toLowerCase() === id.toLowerCase())) { m.className = "msg err"; m.textContent = "This User ID already exists."; return; }
+  const btn = e.target.querySelector("button"); btn.disabled = true; m.className = "msg"; m.textContent = "Creating...";
+  try {
+    const cred = await createUserWithEmailAndPassword(helperAuth, idToEmail(id), pw);
+    await signOut(helperAuth);
+    await setDoc(doc(db, "users", cred.user.uid), {
+      userId: id, name: $("e_name").value.trim(), mobile: $("e_mob").value.trim(), email: $("e_email").value.trim(),
+      registrationId: $("e_reg").value, active: true, createdAt: serverTimestamp()
+    });
+    if ($("e_reg").value) await updateDoc(doc(db, "registrations", $("e_reg").value), { status: "registered" });
+    const mob = $("e_mob").value.trim();
+    const text = `Welcome to ${BRAND}!\nLogin: ${location.origin}${location.pathname.replace(/admin\.html$/, "dashboard.html")}\nUser ID: ${id}\nPassword: ${pw}`;
+    m.className = "msg good";
+    m.innerHTML = `ID created: <b>${esc(id)}</b> / password <b>${esc(pw)}</b>. ` + (mob ? `<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/91${esc(mob)}?text=${encodeURIComponent(text)}">Send login on WhatsApp</a>` : "");
+    ["e_id", "e_pw", "e_name", "e_mob", "e_email", "e_reg"].forEach(f => $(f).value = "");
+  } catch (err) {
+    console.error(err); m.className = "msg err";
+    m.textContent = err.code === "auth/email-already-in-use" ? "This User ID already exists." : "Could not create ID: " + (err.code || err.message);
+  } finally { btn.disabled = false; }
+});
+const typeName = t => t === "bonus" ? "Bonus" : "Work payment";
+function drawBonus() {
+  const f = $("bfilter").value, list = bonuses.filter(b => !f || b.uid === f);
+  $("bcount").textContent = list.length + " entries · " + inr(list.reduce((t, b) => t + (+b.amount || 0), 0));
+  $("btable").tBodies[0].innerHTML = list.map(b => {
+    const i = bonuses.indexOf(b), u = users.find(x => x.uid === b.uid);
+    return `<tr><td>${esc(fmt(b.createdAt))}</td><td><b>${esc(u?.userId || b.uid)}</b> ${esc(u?.name)}</td>
+      <td><select data-bt="${i}" aria-label="Type"><option value="work" ${b.type !== "bonus" ? "selected" : ""}>Work payment</option><option value="bonus" ${b.type === "bonus" ? "selected" : ""}>Bonus</option></select></td>
+      <td><input data-bn="${i}" value="${esc(b.note)}" maxlength="140" aria-label="Details"></td>
+      <td><input type="number" min="1" inputmode="numeric" style="width:100px" data-ba="${i}" value="${esc(b.amount)}" aria-label="Amount"></td>
+      <td><select data-bs="${i}" aria-label="Status"><option value="pending" ${b.status === "pending" ? "selected" : ""}>Pending</option><option value="paid" ${b.status !== "pending" ? "selected" : ""}>Paid</option></select></td>
+      <td><div style="display:flex;gap:6px"><button class="btn sm" data-bsave="${i}">Save</button><button class="btn sm line" data-bdel="${i}">Remove</button></div></td></tr>`;
+  }).join("") || `<tr><td colspan="7">No earnings added yet.</td></tr>`;
+}
+$("bfilter").addEventListener("change", drawBonus);
+$("btable").addEventListener("click", e => {
+  const si = e.target.dataset.bsave;
+  if (si !== undefined) {
+    const b = bonuses[+si], q = k => document.querySelector(`[data-${k}="${si}"]`);
+    const amount = Math.round(+q("ba").value || 0);
+    if (!(amount > 0)) { alert("Please enter an amount."); return; }
+    e.target.disabled = true;
+    updateDoc(b.ref, { amount, note: q("bn").value.trim(), type: q("bt").value, status: q("bs").value, editedAt: serverTimestamp() }).then(() => { e.target.textContent = "Saved"; }).catch(err => { console.error(err); alert("Could not save."); }).finally(() => e.target.disabled = false);
+    return;
+  }
+  const i = e.target.dataset.bdel; if (i === undefined) return;
+  const b = bonuses[+i];
+  if (confirm("Remove this entry of " + inr(b.amount) + "?")) deleteDoc(b.ref).catch(console.error);
+});
+$("bf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("bmsg"), uid = $("b_uid").value, amt = Math.round(+$("b_amt").value), note = $("b_note").value.trim();
+  if (!uid) { m.className = "msg err"; m.textContent = "Please select an employee."; return; }
+  if (!(amt > 0)) { m.className = "msg err"; m.textContent = "Please enter the amount."; return; }
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  try {
+    await addDoc(collection(db, "users", uid, "credits"), { type: $("b_type").value, status: $("b_st").value, amount: amt, note, createdAt: serverTimestamp() });
+    const u = users.find(x => x.uid === uid);
+    m.className = "msg good"; m.textContent = inr(amt) + " added for " + (u?.userId || "") + ".";
+    $("b_amt").value = ""; $("b_note").value = "";
+  } catch (err) { console.error(err); m.className = "msg err"; m.textContent = "Could not add. Check that the new rules are published."; }
+  finally { btn.disabled = false; }
+});
+$("nf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("nmsg");
+  try { await setDoc(doc(db, "settings", "notice"), { text: $("n_text").value.trim(), updatedAt: serverTimestamp() }); m.className = "msg good"; m.textContent = "Notice saved. Employees will see it in their login."; }
+  catch (err) { console.error(err); m.className = "msg err"; m.textContent = "Could not save. Check that the new rules are published."; }
+});
+function loadNotice() { getDoc(doc(db, "settings", "notice")).then(d => { if (d.exists()) $("n_text").value = d.data().text || ""; }).catch(console.error); }
+function earn(uid) {
+  const mine = bonuses.filter(b => b.uid === uid), sum = a => a.reduce((t, b) => t + (+b.amount || 0), 0);
+  const pending = sum(mine.filter(b => b.status === "pending")), paid = sum(mine.filter(b => b.status !== "pending"));
+  return { pending, paid, total: pending + paid };
+}
+function drawUsers() {
+  const opts = users.map(u => `<option value="${esc(u.uid)}">${esc(u.userId)} · ${esc(u.name)}</option>`).join("");
+  for (const [id, first] of [["b_uid", "Select employee"], ["bfilter", "All employees"]]) { const sel = $(id), cur = sel.value; sel.innerHTML = `<option value="">${first}</option>` + opts; sel.value = cur; }
+  $("ecount").textContent = users.length + " employees";
+  $("etable").tBodies[0].innerHTML = users.map(u => `<tr>
+    <td><b>${esc(u.userId)}</b></td><td>${esc(u.name)}</td><td>${esc(u.mobile)}</td><td><b style="color:#b45309">${inr(earn(u.uid).pending)}</b></td><td>${inr(earn(u.uid).paid)}</td><td><b style="color:#0d8a4e">${inr(earn(u.uid).total)}</b></td>
+    <td><span class="pill ${u.active ? "on" : "off"}">${u.active ? "Active" : "Blocked"}</span></td>
+    <td><button class="btn sm line" data-toggle="${esc(u.uid)}">${u.active ? "Block login" : "Allow login"}</button></td>
+  </tr>`).join("") || `<tr><td colspan="8">No employee IDs yet.</td></tr>`;
+}
+$("etable").addEventListener("click", e => {
+  const u = users.find(x => x.uid === e.target.dataset.toggle); if (u) updateDoc(doc(db, "users", u.uid), { active: !u.active }).catch(console.error);
+});
+
+// Projects
+$("pseed").addEventListener("click", async () => {
+  const b = writeBatch(db);
+  [1, 2, 3].forEach(i => b.set(doc(db, "projects", "p" + i), { order: i, name: "Project " + i, description: "", pages: 0, payout: 0, deadlineDays: 7, active: true }));
+  await b.commit().catch(console.error);
+});
+function drawProjects() {
+  $("pempty").hidden = projects.length > 0;
+  $("pgrid").innerHTML = projects.map(p => `<form class="pform" data-pid="${esc(p.id)}">
+    <h3>Project ${esc(p.order)}</h3>
+    <label>Name<input name="name" value="${esc(p.name)}"></label>
+    <label>Description / instructions<textarea name="description">${esc(p.description)}</textarea></label>
+    <div class="grid"><label>Pages<input name="pages" type="number" min="0" value="${esc(p.pages)}"></label>
+        <label>Deadline (days)<input name="deadlineDays" type="number" min="1" value="${esc(p.deadlineDays)}"></label></div>
+    <label class="chk"><input type="checkbox" name="active" ${p.active !== false ? "checked" : ""}> Show to employees</label>
+    <button class="btn pri" type="submit">Save project</button><p class="msg"></p></form>`).join("");
+}
+$("pgrid").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, m = f.querySelector(".msg");
+  try {
+    await updateDoc(doc(db, "projects", f.dataset.pid), { name: f.name.value.trim(), description: f.description.value.trim(), pages: +f.pages.value || 0, deadlineDays: +f.deadlineDays.value || 1, active: f.active.checked });
+    m.className = "msg good"; m.textContent = "Saved.";
+  } catch (err) { console.error(err); m.className = "msg err"; m.textContent = "Could not save."; }
+});
+
+// Work & payments
+function drawWork() {
+  const st = $("ws").value, list = works.filter(w => !st || w.status === st);
+  $("wcount").textContent = list.length + " entries";
+  $("wtable").tBodies[0].innerHTML = list.map((w, i) => {
+    const u = users.find(x => x.uid === w.uid), p = projects.find(x => x.id === w.pid);
+    return `<tr><td><b>${esc(u?.userId || w.uid)}</b><br>${esc(u?.name)}</td><td>${esc(p?.name || w.pid)}</td>
+      <td>${esc(w.pagesDone)} / ${esc(p?.pages)}</td>
+      <td><select data-wi="${works.indexOf(w)}" aria-label="Status">${["started", "submitted", "approved"].map(s => `<option ${s === w.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+      <td><input data-wn="${works.indexOf(w)}" value="${esc(w.adminNote)}" placeholder="e.g. Page 3 has typing errors, please correct"></td>
+      <td><button class="btn sm" data-wsave="${works.indexOf(w)}">Save</button></td></tr>`;
+  }).join("") || `<tr><td colspan="6">No work yet.</td></tr>`;
+}
+$("ws").addEventListener("change", drawWork);
+$("wtable").addEventListener("click", e => {
+  const i = e.target.dataset.wsave; if (i === undefined) return;
+  const w = works[+i];
+  const status = document.querySelector(`[data-wi="${i}"]`).value, adminNote = document.querySelector(`[data-wn="${i}"]`).value.trim();
+  e.target.disabled = true;
+  updateDoc(w.ref, { status, adminNote, reviewedAt: serverTimestamp() }).catch(console.error).finally(() => e.target.disabled = false);
+});
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest("table").rows[0].cells[i];c.dataset.l=h?h.textContent:""}}).observe(document.documentElement,{childList:true,subtree:true})</script>
+</body>
+</html>
