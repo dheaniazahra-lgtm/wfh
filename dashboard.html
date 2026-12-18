@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee panel · Future Drive</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.loginbox{max-width:440px;margin:48px auto}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.pj{display:grid;gap:10px;align-content:start}
+.pj h3{font:700 21px Poppins,Inter,sans-serif;color:var(--ink);margin:0}
+.pay{font-size:30px;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--soft);font-size:14px}
+.bar{height:10px;border-radius:99px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.acts label{flex:1 1 120px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b class="bn">Future Drive</b><a class="n" href="index.html">Home</a><button class="btn sm line" id="out" hidden>Log out</button></div></nav>
+
+<main class="wrap">
+<div id="loginView" class="loginbox">
+<h2>Employee login</h2>
+<p class="note" style="margin-bottom:16px">Use the User ID and password given to you by the admin.</p>
+<form id="lf" novalidate>
+<label>User ID<input id="uid" autocomplete="username" autocapitalize="off" placeholder="e.g. HW1023"></label>
+<label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+<button class="btn pri" type="submit">Login</button>
+<p id="lmsg" class="msg" role="status"></p>
+</form>
+</div>
+
+<div id="appView" hidden>
+<section style="padding-top:32px">
+<h2 id="hello"></h2>
+<div id="notice"></div>
+<div class="stats" id="stats"></div>
+<h2 style="margin-top:40px;font-size:28px">Your projects</h2>
+<p class="note">Type the pages in Notepad, update your progress, then mark the project as submitted and send your .txt file on WhatsApp.</p>
+<div class="projects" id="projects"></div>
+<div id="bonus"></div>
+</section>
+</div>
+</main>
+
+<script type="module">
+import { auth, db, idToEmail, esc, inr, timeout } from "./fb.js";
+import { WA_NUMBER, BRAND } from "./config.js";
+document.querySelectorAll(".bn").forEach(e => e.textContent = BRAND); document.title = "Employee panel · " + BRAND;
+import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, getDoc, getDocs, setDoc, collection, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+{
+const $ = id => document.getElementById(id);
+const lmsg = $("lmsg");
+let me = null, projects = [], work = {}, credits = [], notice = "";
+
+$("lf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = $("uid").value.trim(), pw = $("pw").value;
+  if (!id || !pw) { lmsg.className = "msg err"; lmsg.textContent = "Please enter both User ID and password."; return; }
+  lmsg.className = "msg"; lmsg.textContent = "Logging in...";
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  try { await timeout(signInWithEmailAndPassword(auth, idToEmail(id), pw), 25000); }
+  catch (err) {
+    console.error(err);
+    const c = err.code || "";
+    lmsg.className = "msg err";
+    lmsg.textContent =
+      c === "timeout" ? "Login is taking too long. Please check your internet, open this link in Google Chrome and try again." :
+      c === "auth/network-request-failed" ? "No internet connection. Please check your internet and try again." :
+      c === "auth/too-many-requests" ? "Too many tries. Please wait 5 minutes and try again." :
+      ["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found", "auth/invalid-email"].includes(c) ? "Wrong User ID or password." :
+      "Could not log in (" + c + "). Please open this link in Google Chrome and try again.";
+  } finally { btn.disabled = false; }
+});
+$("out").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, async user => {
+  $("out").hidden = !user;
+  if (!user) { $("loginView").hidden = false; $("appView").hidden = true; return; }
+  try {
+    lmsg.className = "msg"; lmsg.textContent = "Loading your account...";
+    const snap = await timeout(getDoc(doc(db, "users", user.uid)), 25000);
+    if (!snap.exists || !snap.exists() || !snap.data().active) {
+      lmsg.className = "msg err"; lmsg.textContent = "Your account is not active. Please contact the admin on WhatsApp.";
+      await signOut(auth); return;
+    }
+    me = { uid: user.uid, ...snap.data() };
+    const ps = await getDocs(query(collection(db, "projects"), orderBy("order")));
+    projects = ps.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.active !== false);
+    const ws = await getDocs(collection(db, "users", user.uid, "work"));
+    work = {}; ws.docs.forEach(d => work[d.id] = d.data());
+    try {
+      const cs = await getDocs(collection(db, "users", user.uid, "credits"));
+      credits = cs.docs.map(d => d.data()).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    } catch (err) { console.error(err); credits = []; }
+    try { const n = await getDoc(doc(db, "settings", "notice")); notice = n.exists() ? (n.data().text || "") : ""; } catch (err) { console.error(err); notice = ""; }
+    $("loginView").hidden = true; $("appView").hidden = false;
+    render();
+  } catch (err) {
+    console.error(err); lmsg.className = "msg err"; lmsg.textContent = err.code === "timeout" ? "Your account is taking too long to load. Please check your internet, open this link in Google Chrome and try again." : "Could not load your account (" + (err.code || "error") + "). Please try again or contact the admin.";
+  }
+});
+
+const label = { "": "Not started", started: "In progress", submitted: "Submitted", approved: "Approved", paid: "Paid" };
+
+function render() {
+  $("hello").textContent = "Hello, " + (me.name || me.userId);
+  const sum = a => a.reduce((t, c) => t + (+c.amount || 0), 0);
+  const pending = sum(credits.filter(c => c.status === "pending")), paid = sum(credits.filter(c => c.status !== "pending"));
+  const done = projects.filter(p => ["submitted", "approved", "paid"].includes(work[p.id]?.status)).length;
+  $("notice").innerHTML = notice ? `<div class="card" style="margin:0 0 18px;border-left:4px solid #7c3aed"><b>📢 Notice</b><p style="margin:6px 0 0;white-space:pre-line">${esc(notice)}</p></div>` : "";
+  const dt = c => c.createdAt?.toDate ? esc(c.createdAt.toDate().toLocaleDateString("en-IN", { dateStyle: "medium" })) : "";
+  $("bonus").innerHTML = `<h2 style="margin-top:40px;font-size:28px">Your earnings</h2>` + (credits.length ? credits.map(c => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px"><div><b>${esc(c.note || (c.type === "bonus" ? "Bonus" : "Work payment"))}</b><div class="note">${c.type === "bonus" ? "Bonus" : "Work payment"} · ${dt(c)}</div></div><div style="text-align:end"><b style="font-size:20px;color:${c.status === "pending" ? "#b45309" : "var(--ok)"}">${inr(c.amount)}</b><div><span class="pill ${c.status === "pending" ? "submitted" : "paid"}">${c.status === "pending" ? "Pending" : "Paid"}</span></div></div></div>`).join("") : `<div class="card" style="margin-top:10px">No earnings yet. Your payments will show here.</div>`);
+  $("stats").innerHTML = [
+    [esc(me.userId), "Your User ID"], [done + " / " + projects.length, "Projects submitted"],
+    [inr(pending), "Pending amount"], [inr(paid), "Paid to you"], [inr(pending + paid), "Total earning"]
+  ].map((s, i) => `<div class="stat${i >= 2 ? " hi" : ""}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+
+  if (!projects.length) { $("projects").innerHTML = `<div class="card">No projects are available yet. Please check again later.</div>`; return; }
+  $("projects").innerHTML = projects.map(p => {
+    const w = work[p.id] || {}, st = w.status || "", pages = +p.pages || 0, d = Math.min(+w.pagesDone || 0, pages);
+    const locked = ["submitted", "approved", "paid"].includes(st);
+    return `<div class="card pj">
+      <h3>${esc(p.name)}</h3>
+      <div class="meta"><span>${pages} pages</span><span>Deadline: ${esc(p.deadlineDays)} days</span><span class="pill ${esc(st)}">${label[st] || esc(st)}</span></div>
+      <p class="note">${esc(p.description)}</p>
+      <div class="bar" aria-label="Progress"><i style="width:${pages ? d / pages * 100 : 0}%"></i></div>
+      <p class="note">${d} of ${pages} pages typed</p>
+      ${w.adminNote ? `<p class="note"><b>Note from admin:</b> ${esc(w.adminNote)}</p>` : ""}
+      ${locked ? `<a class="btn wa" target="_blank" rel="noopener" href="${waLink(p)}">Send file on WhatsApp</a>` : `
+      <div class="acts">
+        <label>Pages typed<input type="number" min="0" max="${pages}" value="${d}" data-pages="${esc(p.id)}"></label>
+        <button class="btn sm line" data-save="${esc(p.id)}">Save progress</button>
+        <button class="btn sm pri" data-submit="${esc(p.id)}">Mark as submitted</button>
+      </div>`}
+      <p class="msg" data-m="${esc(p.id)}"></p>
+    </div>`;
+  }).join("");
+}
+
+function waLink(p) {
+  const t = "Hello, I have submitted " + p.name + ". User ID: " + me.userId + ". Sending my Notepad file now.";
+  return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
+}
+
+$("projects").addEventListener("click", async e => {
+  const id = e.target.dataset.save || e.target.dataset.submit;
+  if (!id) return;
+  const p = projects.find(x => x.id === id), inp = document.querySelector(`[data-pages="${CSS.escape(id)}"]`);
+  const m = document.querySelector(`[data-m="${CSS.escape(id)}"]`);
+  let n = Math.max(0, Math.min(+inp.value || 0, +p.pages || 0));
+  const submit = !!e.target.dataset.submit;
+  if (submit && n < (+p.pages || 0)) { m.className = "msg err"; m.textContent = "Please type all " + p.pages + " pages before submitting."; return; }
+  e.target.disabled = true;
+  try {
+    const data = { status: submit ? "submitted" : "started", pagesDone: n, updatedAt: serverTimestamp() };
+    await setDoc(doc(db, "users", me.uid, "work", id), data, { merge: true });
+    work[id] = { ...(work[id] || {}), ...data };
+    render();
+    if (submit) window.open(waLink(p), "_blank", "noopener");
+  } catch (err) { console.error(err); m.className = "msg err"; m.textContent = "Could not save. Please try again."; e.target.disabled = false; }
+});
+}
+</script>
+</body>
+</html>
